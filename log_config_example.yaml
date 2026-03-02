@@ -1,0 +1,38 @@
+log_config.yaml - Logging configuration (if needed)
+
+# For more advanced logging, you can use a YAML config:
+# Set LOG_CONFIG_FILE environment variable to enable
+
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  standard:
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  detailed:
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(filename)s:%(lineno)d - %(message)s"
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: DEBUG
+    formatter: detailed
+    stream: ext://sys.stdout
+
+root:
+  level: INFO
+  handlers: [console]
+
+loggers:
+  app:
+    level: DEBUG
+    handlers: [console]
+    propagate: false
+  app.services:
+    level: DEBUG
+    handlers: [console]
+    propagate: false
+  app.graph:
+    level: DEBUG
+    handlers: [console]
+    propagate: false

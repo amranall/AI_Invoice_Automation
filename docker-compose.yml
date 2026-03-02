@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  invoice-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./invoices.db
+      - LOG_LEVEL=INFO
+      - EMAIL_SMTP_HOST=smtp.gmail.com
+      - EMAIL_SMTP_PORT=587
+      - EMAIL_FROM=noreply@example.com
+    volumes:
+      - ./app:/app/app
+      - ./invoices.db:/app/invoices.db
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
